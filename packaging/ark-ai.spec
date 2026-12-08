@@ -14,7 +14,7 @@ ICON = str(ROOT / "packaging" / "ark-ai.ico")
 datas, binaries, hiddenimports = [], [], []
 # Paquetes con datos o bibliotecas nativas que PyInstaller no detecta solo (migraciones SQL, logo, voz de
 # Piper con espeak-ng, modelo VAD de faster-whisper, CTranslate2, ONNX Runtime, PortAudio...).
-for pkg in ("ark_ai", "piper", "faster_whisper", "ctranslate2", "onnxruntime", "sounddevice", "_sounddevice_data"):
+for pkg in ("ark_ai", "piper_tts", "piper", "faster_whisper", "ctranslate2", "onnxruntime", "sounddevice", "_sounddevice_data"):
     try:
         d, b, h = collect_all(pkg)
     except Exception as exc:  # noqa: BLE001
@@ -25,7 +25,7 @@ for pkg in ("ark_ai", "piper", "faster_whisper", "ctranslate2", "onnxruntime", "
     hiddenimports += h
 
 hiddenimports += collect_submodules("keyring.backends")
-hiddenimports += ["piper.__main__", "win32ctypes.core", "ark_ai.windows.setup_win", "ark_ai.windows.autostart"]
+hiddenimports += ["piper_tts.__main__", "win32ctypes.core", "ark_ai.windows.setup_win", "ark_ai.windows.autostart"]
 
 a = Analysis(
     [str(ROOT / "packaging" / "entry.py")],

@@ -70,7 +70,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "ark-ai.exe version falló" }
           & $exe doctor
           # La voz (Piper + espeak-ng) tiene que funcionar desde el .exe: genera un audio de prueba.
-          "Hola, esto es una prueba." | & $exe _run-module piper -m voices\es_ES-davefx-medium.onnx -f "$env:TEMP\prueba.wav"
+          $salida = "Hola, esto es una prueba." | & $exe _run-module piper_tts -m voices\es_ES-davefx-medium.onnx -f "$env:TEMP\prueba.wav" 2>&1
+          Write-Host ($salida | Out-String)
           if (-not (Test-Path "$env:TEMP\prueba.wav") -or (Get-Item "$env:TEMP\prueba.wav").Length -lt 5000) {
             throw "Piper no generó audio desde el programa empaquetado"
           }

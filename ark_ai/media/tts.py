@@ -27,10 +27,12 @@ class TtsError(Exception):
 
 def piper_command() -> list[str] | None:
     """Prefiere Piper del mismo entorno virtual; así funciona desde el lanzador de escritorio."""
-    if importlib.util.find_spec("piper") is not None:
-        if FROZEN:  # dentro del .exe no hay «python -m»: el propio programa ejecuta el módulo
-            return self_command("_run-module", "piper")
-        return [sys.executable, "-m", "piper"]
+    # piper-tts 1.9 renombró el paquete «piper» a «piper_tts» (y dejó «piper» como alias): se prefiere el nombre nuevo.
+    for module in ("piper_tts", "piper"):
+        if importlib.util.find_spec(module) is not None:
+            if FROZEN:  # dentro del .exe no hay «python -m»: el propio programa ejecuta el módulo
+                return self_command("_run-module", module)
+            return [sys.executable, "-m", module]
     exe = shutil.which("piper")
     return [exe] if exe else None
 

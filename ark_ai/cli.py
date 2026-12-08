@@ -50,7 +50,18 @@ def _run_module(argv: list[str]) -> int:
     return 0
 
 
+def _safe_console() -> None:
+    """La consola de Windows usa una codificación que no puede mostrar ✔ ni ✘: se sustituyen en vez de fallar."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, OSError, ValueError):  # sin consola (programa sin ventana) o ya cerrada
+            pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    if sys.platform == "win32":
+        _safe_console()
     raw = sys.argv[1:] if argv is None else argv
     if raw and raw[0] == "_run-module" and len(raw) > 1:
         return _run_module(raw[1:])

@@ -90,8 +90,8 @@ class HostOsTests(unittest.TestCase):
     def test_run_module_runs_python_modules(self):
         from ark_ai import cli
         with mock.patch("runpy.run_module") as run:
-            self.assertEqual(cli.main(["_run-module", "piper", "-m", "voz.onnx"]), 0)
-        run.assert_called_once_with("piper", run_name="__main__", alter_sys=True)
+            self.assertEqual(cli.main(["_run-module", "piper_tts", "-m", "voz.onnx"]), 0)
+        run.assert_called_once_with("piper_tts", run_name="__main__", alter_sys=True)
 
 
 if __name__ == "__main__":
