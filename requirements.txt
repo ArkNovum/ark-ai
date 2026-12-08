@@ -1,0 +1,15 @@
+# Dependencias de ARK AI (las instala install.sh en un entorno aislado; no hace falta ejecutar esto a mano).
+# PySide6-Essentials trae todo lo que usa ARK AI (QtCore, QtGui, QtWidgets, QtNetwork, QtSvg) sin los módulos
+# extra de PySide6 completo, que pesan cientos de MB y no se usan.
+PySide6-Essentials>=6.6,<7
+shiboken6>=6.6,<7
+keyring>=24,<27
+cryptography>=42,<50
+python-docx>=1.1,<2
+python-pptx>=1.0,<2
+openpyxl>=3.1,<4
+reportlab>=4,<5
+faster-whisper>=1.0,<2
+piper-tts>=1.0,<2
+# Compatibilidad: faster-whisper 1.2.1 usa metadata_errors, eliminado en PyAV 19.
+av>=11,<19

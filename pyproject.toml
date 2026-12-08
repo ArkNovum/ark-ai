@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ark-ai"
+version = "1.3.0"
+description = "ARK AI: asistente de IA personal de escritorio para Linux (chat + modo asistente persistente)"
+readme = "README.md"
+requires-python = ">=3.11"
+# El cerebro (daemon) solo usa la biblioteca estándar de Python. Estas son las únicas dependencias:
+dependencies = [
+    "PySide6>=6.6,<7",       # ventanas (chat, figura, ajustes)
+    "keyring>=24,<27",       # llavero del sistema para las claves de API
+    "cryptography>=42,<50",  # archivo cifrado de respaldo cuando no hay llavero
+    "python-docx>=1.1,<2",   # documentos Word (.docx) reales
+    "python-pptx>=1.0,<2",   # presentaciones PowerPoint (.pptx) reales
+    "openpyxl>=3.1,<4",      # hojas de cálculo Excel (.xlsx) reales
+    "reportlab>=4,<5",       # PDF con títulos, listas, tablas y acentos
+]
+
+[project.optional-dependencies]
+voice = ["faster-whisper>=1.0,<2", "av>=11,<19"]  # micrófono (voz a texto), opcional y local
+tts = ["piper-tts>=1.0,<2"]       # voz local y generación de audio WAV
+windows = ["sounddevice>=0.4"]  # grabación del micrófono en Windows
+full = ["faster-whisper>=1.0,<2", "av>=11,<19", "piper-tts>=1.0,<2"]  # instalación completa del instalador oficial
+
+[project.scripts]
+ark-ai = "ark_ai.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ark_ai*"]
+
+[tool.setuptools.package-data]
+ark_ai = ["memory/migrations/*.sql", "ui/assets/*.png"]

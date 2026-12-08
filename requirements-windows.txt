@@ -1,0 +1,4 @@
+# Dependencias para construir la versión de Windows (las usa el workflow de GitHub).
+-r requirements.txt
+sounddevice>=0.4        # grabar el micrófono (trae PortAudio dentro)
+pyinstaller>=6.10,<7    # empaqueta todo en un programa que no necesita Python instalado
